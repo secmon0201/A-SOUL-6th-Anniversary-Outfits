@@ -84,6 +84,21 @@ for (const [file, mini] of Object.entries(data.thumbs)) {
 assert.equal(Object.keys(data.files).length, 42)
 assert.equal(digests.size, 42)
 assert.equal(images.size, 268)
+
+// 从任意视图进入时，都要能看到固定页眉内的仓库与整册下载。
+const mast = render().match(/<header>([\s\S]+?)<\/header>/)[1]
+const project = 'https://github.com/secmon0201/A-SOUL-6th-Anniversary-Outfits'
+for (const [action, target] of [
+  ['repo-link', project],
+  ['zip-link', project + '/archive/refs/heads/main.zip'],
+]) {
+  const matches = [...mast.matchAll(/<a\b[^>]+>/g)].filter((x) =>
+    x[0].includes('class="' + action + '"'),
+  )
+  assert.equal(matches.length, 1, action)
+  assert.ok(matches[0][0].includes('href="' + target + '"'), target)
+}
+
 console.log(
   '通过 · 42 张透明图稿 · 41 张截图 · 30 组对照 · 6 张整板 · 共 ' + images.size + ' 个图像文件',
 )

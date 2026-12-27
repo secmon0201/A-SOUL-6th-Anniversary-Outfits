@@ -1,8 +1,19 @@
 # A-SOUL六周年装扮
 
-[**打开在线图册**](https://secmon0201.github.io/A-SOUL-6th-Anniversary-Outfits/)　·　[下载完整离线版 ZIP](https://github.com/secmon0201/A-SOUL-6th-Anniversary-Outfits/archive/refs/heads/main.zip)　·　[浏览舞台截图](https://secmon0201.github.io/A-SOUL-6th-Anniversary-Outfits/#ref)
+[**打开在线图册**](https://secmon0201.github.io/A-SOUL-6th-Anniversary-Outfits/)　·　[下载完整离线版 ZIP · 约 118 MB](https://github.com/secmon0201/A-SOUL-6th-Anniversary-Outfits/archive/refs/heads/main.zip)　·　[浏览舞台截图](https://secmon0201.github.io/A-SOUL-6th-Anniversary-Outfits/#ref)
 
 嘉然的异色靴、乃琳的左肩羽章、贝拉的兔耳礼帽，换到背面和侧面是什么样子？这本非官方同人设定集根据 41 张 A-SOUL 舞台截图整理。每个视角、每张表情和每件配件分别绘制，再用 HTML 拼成可放大的对照图册。
+
+## 本地下载与文件索引
+
+**[下载完整图册 ZIP（约 118 MB）](https://github.com/secmon0201/A-SOUL-6th-Anniversary-Outfits/archive/refs/heads/main.zip)**　完整解压，打开根目录的 `index.html`，即可断网浏览。只需要部分素材时，按下表进入对应目录。
+
+| 查找内容 | 入口 |
+| --- | --- |
+| 单人透明 PNG | [嘉然 14 张](图稿/嘉然/) · [乃琳 14 张](图稿/乃琳/) · [贝拉 14 张](图稿/贝拉/) |
+| 整板与单件 | [6 张高清整板](整板/) · [12 件留边配件](独立配件/) |
+| 舞台与校对 | [41 张舞台截图](截图/) · [衣装局部对照](分解/) · [手部放大图](检查/) |
+| 版本与说明 | [历史版本](https://github.com/secmon0201/A-SOUL-6th-Anniversary-Outfits/releases) · [校对说明](docs/校对说明.md) · [逐图提示词](docs/逐图提示词.md) |
 
 [![贝拉、嘉然、乃琳三人正面同角度对照，点击进入交互图册](docs/overview.webp)](https://secmon0201.github.io/A-SOUL-6th-Anniversary-Outfits/)
 
@@ -22,9 +33,9 @@
 
 在图册内点图片可放大，滚轮或双指缩放，拖动平移，方向键切换同组图，按 Esc 关闭。点色卡可复制色值。每人页面的「自检」附有四个方向的手部放大图。
 
-## 离线浏览与修改
+## 修改网页
 
-完整解压 ZIP，打开根目录的 `index.html`。保留其他文件夹的相对位置。浏览图册不需要服务器、网络或 Node.js。
+浏览图册无需服务器或 Node.js。移动文件时请保留图片与网页之间的相对路径。
 
 网页源码位于 [src](src/)。修改 [模板](src/template.html)、[样式](src/style.css)、[交互脚本](src/app.js) 或 [图册数据](src/gallery.json) 后，用 Node.js 18 或更高版本执行以下命令，无需安装第三方包。
 

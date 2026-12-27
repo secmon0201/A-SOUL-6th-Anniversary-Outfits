@@ -1722,3 +1722,284 @@ footer.wrap {
     display: none;
   }
 }
+/* 首屏始终提供仓库和整册下载。打印输出只保留设定内容。 */
+@media screen {
+  .mast {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    grid-template-areas: 'brand nav print tools';
+    gap: 12px;
+  }
+  .mast .brand {
+    grid-area: brand;
+  }
+  .mast nav {
+    grid-area: nav;
+    justify-content: center;
+    gap: clamp(20px, 2.6vw, 46px);
+  }
+  .mast .tools {
+    grid-area: tools;
+    gap: 9px;
+  }
+  .mast #print {
+    grid-area: print;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 40px;
+    min-width: 34px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #6a606c;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+  .mast #print:hover {
+    color: var(--wine);
+    background: #f6f2ee;
+  }
+  .mast .repo-link,
+  .mast .zip-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    border-radius: 9px;
+    padding: 0 15px;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.25;
+    white-space: nowrap;
+    box-shadow: 0 2px 4px #38233613;
+    transition:
+      background-color 0.14s ease,
+      box-shadow 0.14s ease;
+  }
+  .repo-link {
+    background: #24292f;
+  }
+  .repo-link:hover {
+    background: #11151a;
+    box-shadow: 0 2px 9px #161b2240;
+  }
+  .repo-link .arrow {
+    opacity: 0.83;
+  }
+  .zip-link {
+    background: #b63151;
+  }
+  .zip-link:hover {
+    background: #962742;
+    box-shadow: 0 2px 9px #93233f42;
+  }
+  .zip-link small {
+    font: 700 11px/1.35 var(--mono);
+    letter-spacing: 0.025em;
+    padding: 2px 5px;
+    background: #ffffff30;
+    border-radius: 4px;
+  }
+  #toast {
+    z-index: 12;
+    width: max-content;
+    max-width: 93vw;
+    text-align: center;
+  }
+}
+@media screen and (max-width: 1380px) {
+  .mast {
+    gap: 9px;
+  }
+  .mast .brand {
+    font-size: 22px;
+    gap: 7px;
+    letter-spacing: 0.025em;
+  }
+  .mast .brand svg {
+    width: 39px;
+  }
+  .mast nav {
+    gap: clamp(16px, 2.1vw, 30px);
+  }
+  .mast nav img {
+    width: 32px;
+    height: 32px;
+  }
+  .mast #print span {
+    display: none;
+  }
+  .mast .repo-link,
+  .mast .zip-link {
+    padding: 0 12px;
+    font-size: 14px;
+    gap: 6px;
+  }
+}
+@media screen and (max-width: 1140px) {
+  .mast {
+    grid-template-columns: 1fr auto auto;
+    grid-template-areas: 'brand print tools' 'nav nav nav';
+    padding-top: 10px;
+    row-gap: 6px;
+  }
+  .mast .brand {
+    justify-self: start;
+  }
+  .mast nav {
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+  }
+  .mast nav a {
+    min-height: 43px;
+    padding-bottom: 5px;
+    font-size: 15px;
+  }
+  .mast #print span {
+    display: inline;
+  }
+  .mast #print {
+    padding: 0 8px;
+  }
+  .mast .tools {
+    gap: 9px;
+  }
+  .mast .repo-link,
+  .mast .zip-link {
+    min-height: 42px;
+    padding: 0 14px;
+  }
+  html {
+    scroll-padding-top: 121px;
+  }
+}
+@media screen and (max-width: 740px) {
+  .mast {
+    column-gap: 7px;
+  }
+  .mast .brand {
+    font-size: 19px;
+  }
+  .mast .brand svg {
+    width: 31px;
+  }
+  .mast .brand small {
+    font-size: 9px;
+    letter-spacing: 0.12em;
+  }
+  .mast #print span {
+    display: none;
+  }
+  .mast #print {
+    padding: 0 4px;
+  }
+  .mast .tools {
+    gap: 6px;
+  }
+  .mast .repo-link,
+  .mast .zip-link {
+    padding: 0 10px;
+    gap: 6px;
+    font-size: 14px;
+  }
+}
+@media screen and (max-width: 620px) {
+  .mast {
+    grid-template-columns: 1fr auto;
+    grid-template-areas: 'brand print' 'tools tools' 'nav nav';
+    padding-top: 7px;
+    row-gap: 6px;
+    min-height: 0;
+  }
+  .mast .brand {
+    font-size: clamp(17px, 4.8vw, 20px);
+    letter-spacing: 0;
+    gap: 6px;
+  }
+  .mast .brand svg {
+    height: 34px;
+  }
+  .mast .brand small {
+    line-height: 1.4;
+  }
+  .mast #print span {
+    display: inline;
+  }
+  .mast #print {
+    min-height: 36px;
+    font-size: 13px;
+  }
+  .mast .tools {
+    gap: 8px;
+    display: grid;
+    grid-template-columns: 1fr 1.08fr;
+  }
+  .mast .repo-link,
+  .mast .zip-link {
+    padding: 0 5px;
+    gap: 6px;
+    min-height: 42px;
+  }
+  .mast nav {
+    gap: 4px;
+    padding: 0 1px;
+  }
+  .mast nav img {
+    width: 24px;
+    height: 24px;
+  }
+  .mast nav a {
+    min-height: 36px;
+    font-size: clamp(12px, 3.4vw, 14px);
+    gap: 3px;
+    padding-bottom: 4px;
+  }
+  .mast nav a[aria-current]:after {
+    height: 3px;
+  }
+  html {
+    scroll-padding-top: 152px;
+  }
+}
+@media screen and (max-width: 364px) {
+  .mast .repo-link,
+  .mast .zip-link {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .mast .repo-link svg:first-child {
+    width: 20px;
+  }
+  .mast .zip-link small {
+    font-size: 10px;
+    padding: 2px 4px;
+  }
+}
+@media screen and (max-height: 500px) and (min-width: 621px) and (max-width: 1140px) {
+  .mast {
+    padding-top: 4px;
+    row-gap: 2px;
+    min-height: 0;
+  }
+  .mast nav a {
+    min-height: 35px;
+    padding-bottom: 2px;
+  }
+  .mast nav img {
+    width: 24px;
+    height: 24px;
+  }
+  html {
+    scroll-padding-top: 96px;
+  }
+}
+@media print {
+  .mast #print,
+  .mast .tools {
+    display: none !important;
+  }
+}

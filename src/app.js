@@ -597,10 +597,10 @@ let group = [],
   bg = 0,
   ptrs = new Map(),
   msgTimer
-function notify(message) {
+function notify(message, duration = 1900) {
   clearTimeout(msgTimer)
   $('#toast').textContent = message
-  msgTimer = setTimeout(() => ($('#toast').textContent = ''), 1900)
+  msgTimer = setTimeout(() => ($('#toast').textContent = ''), duration)
 }
 function draw() {
   const maxX = big.naturalWidth * z * 0.5 + stage.clientWidth * 0.34,
@@ -715,6 +715,7 @@ glass.onkeydown = (e) => {
 window.onresize = () => {
   if (glass.open && big.complete && big.naturalWidth) fit()
 }
+$('.zip-link').addEventListener('click', () => notify('ZIP 约 118 MB，完整解压后打开 index.html', 6500))
 $('#print').onclick = async () => {
   let list = $$('main img')
   list.forEach((i) => {

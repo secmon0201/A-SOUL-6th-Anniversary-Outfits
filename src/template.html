@@ -9,9 +9,22 @@
 <div id="top"></div>
 <header><div class="wrap mast"><a class="brand" href="#all"><svg width="46" height="44" viewBox="0 0 48 46" aria-hidden="true"><path fill="#ee5c77" d="M23 40Q16 34 6 24C-6 9 11 0 22 12C33 0 49 9 38 24Z"/><path d="M8 20L16 20L20 14L24 27L28 20L37 20" fill="none" stroke="white" stroke-width="2"/><path fill="#1d8e9c" stroke="#fffdf9" stroke-width="2" d="M38 0Q39 10 48 11Q39 12 38 22Q37 12 28 11Q37 10 38 0"/></svg><span>A-SOUL六周年装扮<small>非官方同人设定集　/　VOL. 01</small></span></a>
 <nav id="nav"></nav>
-<div class="tools"><button id="print" title="打印当前页面或存为 PDF"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6ZM16 11h2"/></svg>打印</button></div></div></header>
+
+<button id="print" aria-label="打印当前页面或存为 PDF" title="打印当前页面或存为 PDF"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6ZM16 11h2"/></svg><span>打印</span></button>
+<div class="tools" role="group" aria-label="获取图册">
+<a class="repo-link" href="https://github.com/secmon0201/A-SOUL-6th-Anniversary-Outfits" target="_blank" rel="noopener noreferrer" title="前往 GitHub 仓库，按角色浏览图稿、整板与源码">
+<svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1C5.923 1 1 5.923 1 12c0 4.867 3.149 8.979 7.521 10.436.55.096.756-.233.756-.522 0-.262-.013-1.128-.013-2.049-2.764.509-3.479-.674-3.699-1.292-.124-.317-.66-1.293-1.127-1.554-.385-.207-.936-.715-.014-.729.866-.014 1.485.797 1.691 1.128.99 1.663 2.571 1.196 3.204.907.096-.715.385-1.196.701-1.471-2.448-.275-5.005-1.224-5.005-5.432 0-1.196.426-2.186 1.128-2.956-.111-.275-.496-1.402.11-2.915 0 0 .921-.288 3.024 1.128a10.193 10.193 0 0 1 2.75-.371c.936 0 1.871.123 2.75.371 2.104-1.43 3.025-1.128 3.025-1.128.605 1.513.221 2.64.111 2.915.701.77 1.127 1.747 1.127 2.956 0 4.222-2.571 5.157-5.019 5.432.399.344.743 1.004.743 2.035 0 1.471-.014 2.654-.014 3.025 0 .289.206.632.756.522C19.851 20.979 23 16.854 23 12c0-6.077-4.922-11-11-11Z"></path></svg>
+<span>GitHub 仓库</span>
+<svg class="arrow" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
+</a>
+<a class="zip-link" href="https://github.com/secmon0201/A-SOUL-6th-Anniversary-Outfits/archive/refs/heads/main.zip" title="下载完整图册 ZIP，约 118 MB。解压后打开 index.html" aria-label="下载完整图册 ZIP，约 118 MB" rel="noreferrer">
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 15v5h16v-5"/></svg>
+<span>下载完整图册</span><small>ZIP</small>
+</a>
+</div>
+</div></header>
 <main class="wrap" id="app"></main>
-<footer class="wrap"><span>A-SOUL六周年装扮　/　新衣装设定集　·　v1.0</span><span>A-SOUL 舞台截图参考　·　ChatGPT Image 辅助绘制　·　非官方同人作品</span><a class="repo" href="https://github.com/secmon0201/A-SOUL-6th-Anniversary-Outfits" target="_blank" rel="noreferrer">GitHub ↗</a><button onclick="scrollTo(0,0)">回到页首 ↑</button></footer>
+<footer class="wrap"><span>A-SOUL六周年装扮　/　新衣装设定集　·　v1.0</span><span>A-SOUL 舞台截图参考　·　ChatGPT Image 辅助绘制　·　非官方同人作品</span><a class="repo" href="https://github.com/secmon0201/A-SOUL-6th-Anniversary-Outfits" target="_blank" rel="noreferrer">GitHub 仓库 ↗</a><button onclick="scrollTo(0,0)">回到页首 ↑</button></footer>
 <dialog id="light"><div class="bar"><b id="ttl"></b><span id="size"></span><a id="save" download>保存原图</a><button id="exit" aria-label="关闭大图">×</button></div>
 <div id="stage"><img draggable="false" id="big" alt=""></div>
 <div class="bar low"><button id="prev" aria-label="上一张">←</button><button id="minus" aria-label="缩小">−</button><button id="fit" title="恢复适屏">适屏</button><button id="one">1:1</button><button id="plus" aria-label="放大">＋</button><button id="bg">换底色</button><button id="next" aria-label="下一张">→</button></div></dialog>
