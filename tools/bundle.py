@@ -34,7 +34,7 @@ def write_member(z, name, content):
 def make(folder):
     packs = read("src/packs.json")
     groups = members(read("src/gallery.json"))
-    ver = "v" + read("package.json")["version"]
+    ver = "v" + read("package.json")["imagePackVersion"]
     assert groups.keys() == packs.keys()
     folder.mkdir(exist_ok=True, parents=True)
     sums = []

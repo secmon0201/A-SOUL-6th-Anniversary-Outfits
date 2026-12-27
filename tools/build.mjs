@@ -7,10 +7,12 @@ import { fileGuide } from './guide.mjs'
 
 export const root = fileURLToPath(new URL('../', import.meta.url))
 export const read = (file) => readFileSync(resolve(root, file), 'utf8').replaceAll('\r\n', '\n')
+const { version, imagePackVersion } = JSON.parse(read('package.json'))
 export const data = {
   ...JSON.parse(read('src/gallery.json')),
   packs: JSON.parse(read('src/packs.json')),
-  version: JSON.parse(read('package.json')).version,
+  version,
+  imagePackVersion,
 }
 
 data.catalog = buildIndex(data)

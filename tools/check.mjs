@@ -133,7 +133,7 @@ for (const [id, pack] of Object.entries(data.packs)) {
   assert.equal(rows.length, pack.count, id)
   const bytes = rows.reduce((acc, e) => acc + readFileSync(resolve(root, e.file)).length, 0)
   assert(Math.abs(bytes / 1e6 - pack.mb) < 0.06, pack.file)
-  const url = project + '/releases/download/v' + data.version + '/' + pack.file
+  const url = project + '/releases/download/v' + data.imagePackVersion + '/' + pack.file
   assert.ok(home.includes(url) && guide.includes(url), url)
 }
 for (const relative of ['README.md', 'NOTICE.md', 'docs/图稿索引.md', 'docs/校对说明.md']) {

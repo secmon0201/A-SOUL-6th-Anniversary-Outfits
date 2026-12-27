@@ -34,7 +34,11 @@
 <noscript>请开启 JavaScript 查看图册，或直接浏览解压后的「图稿」与「整板」文件夹。</noscript>
 <footer class="wrap"><span>A-SOUL六周年装扮　/　新衣装设定集　·　<span id="version"></span></span><span>参考舞台截图由 AI 绘制，可能存在错误与瑕疵。服装细节请以官方展示为准。</span><a class="repo" href="https://github.com/secmon0201/A-SOUL-6th-Anniversary-Outfits" target="_blank" rel="noreferrer">GitHub 仓库 ↗</a><button onclick="scrollTo(0,0)">回到页首 ↑</button></footer>
 <dialog id="light" aria-labelledby="ttl"><div class="bar"><b id="ttl" aria-live="polite"></b><span id="size"></span><button id="share" title="复制这张图片的在线链接" aria-label="复制这张图片的在线链接" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" height="18" width="18" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3A5 5 0 0 0 13 3l-1.6 1.6M14 11a5 5 0 0 0-7.1 0l-3 3A5 5 0 0 0 11 21l1.6-1.6"/></svg></button><a id="save" download>保存原图</a><button id="exit" aria-label="关闭大图">×</button></div>
-<div id="stage"><img draggable="false" id="big" alt=""></div>
+<div id="stage">
+  <img draggable="false" id="pending" alt="" hidden>
+  <img draggable="false" id="big" alt="">
+  <div id="imgnotice" hidden><span id="progress" role="status"></span><button id="retry" hidden>重试</button></div>
+</div>
 <div class="bar low"><button id="prev" aria-label="上一张">←</button><button id="minus" aria-label="缩小">−</button><button id="fit" title="恢复适屏">适屏</button><button id="one">1:1</button><button id="plus" aria-label="放大">＋</button><button id="bg">换底色</button><button id="next" aria-label="下一张">→</button></div></dialog>
 <div id="toast" role="status"></div>
 <script>const data=__DATA__;

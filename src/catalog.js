@@ -1,4 +1,4 @@
-// 下载链接固定到同一发行版。离线打开图册时，单图保存仍从解压目录读取。
+// 图片分包和网页分别记录版本。只更新浏览体验时不必让大家重新下载原图。
 const repository = 'https://github.com/secmon0201/A-SOUL-6th-Anniversary-Outfits'
 const publicAlbum = 'https://secmon0201.github.io/A-SOUL-6th-Anniversary-Outfits/'
 const cast = ['B', 'D', 'E']
@@ -12,7 +12,8 @@ function faceOrder(c) {
 const offline = location.protocol === 'file:'
 const downIcon =
   '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 15v5h16v-5"/></svg>'
-const packURL = (key) => repository + '/releases/download/v' + data.version + '/' + data.packs[key].file
+const packURL = (key) =>
+  repository + '/releases/download/v' + data.imagePackVersion + '/' + data.packs[key].file
 const packLink = (key, text, cls = 'per-role') => {
   const pkg = data.packs[key]
   const label = '下载' + pkg.label + ' · ' + pkg.count + ' 张 PNG（ZIP，' + pkg.mb + ' MB）'

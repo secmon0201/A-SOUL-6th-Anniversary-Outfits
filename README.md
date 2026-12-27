@@ -17,7 +17,7 @@
 | 个人设定板与三人总览 | [6 张 · 17.9 MB](https://github.com/secmon0201/A-SOUL-6th-Anniversary-Outfits/releases/download/v1.1.0/ASOUL-Sheets-6PNG.zip) | [预览整板](https://secmon0201.github.io/A-SOUL-6th-Anniversary-Outfits/#download-all-S) | [整板](整板/) |
 | 透明留边配件 | [12 张 · 9 MB](https://github.com/secmon0201/A-SOUL-6th-Anniversary-Outfits/releases/download/v1.1.0/ASOUL-Accessories-12PNG.zip) | [预览留边版](https://secmon0201.github.io/A-SOUL-6th-Anniversary-Outfits/#download-all-M) | [独立配件](独立配件/) |
 
-整板与留边版是原图的衍生版本。下载原图合集后不用再下三份单人包。需要逐个文件对照时，打开[带缩略图的 60 张 PNG 索引](docs/图稿索引.md)。也可以到[发行页面](https://github.com/secmon0201/A-SOUL-6th-Anniversary-Outfits/releases/latest)核对文件及 SHA-256。
+整板与留边版是原图的衍生版本。下载原图合集后不用再下三份单人包。需要逐个文件对照时，打开[带缩略图的 60 张 PNG 索引](docs/图稿索引.md)。也可以到[图片分包发行页](https://github.com/secmon0201/A-SOUL-6th-Anniversary-Outfits/releases/tag/v1.1.0)核对文件及 SHA-256。
 
 **非官方同人整理。** 人物立绘、表情、配件由 ChatGPT Image 参考舞台截图生成，遮挡处含推测补画，可能存在错误与瑕疵。服装细节请以官方展示为准。
 
@@ -37,7 +37,7 @@
 - [表情总览](整板/三人_表情总览.png)　开口唱、闭眼笑参考舞台神态，单眼笑、惊讶、害羞、忍喷嚏为同人补画。[看三人精选表情](https://secmon0201.github.io/A-SOUL-6th-Anniversary-Outfits/#all-X0)。
 - [配件总览](整板/三人_配件总览.png)　查看穿戴位置或下载单件。需要贴图时可使用 1600 × 1600 的透明留边版。
 
-点击图片放大，再点「保存原图」。可以用滚轮或双指缩放，拖动平移，方向键切图，按 Esc 关闭。大图右上角的链接按钮可复制这一张的在线地址。点色卡可复制色值。
+点击图片放大，再点「保存原图」。网速较慢时先显示预览，加载完成后自动切换到原图。保存的始终是原文件。可以用滚轮或双指缩放，拖动平移，方向键切图，按 Esc 关闭。大图右上角的链接按钮可复制这一张的在线地址。点色卡可复制色值。
 
 [校对说明](docs/校对说明.md) · [逐图提示词](docs/逐图提示词.md) · [舞台截图文件](截图/) · [局部对照](分解/) · [手部放大图](检查/)
 

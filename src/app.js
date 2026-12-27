@@ -712,7 +712,6 @@ function open(n) {
   } else if (history.state?.albumLight) {
     history.replaceState({ albumLight: true, group, at }, '', location.href)
   }
-  $('#size').textContent = '正在加载…'
   $('#ttl').textContent = at + 1 + ' / ' + group.length + '　' + el.title
   const a = $('#save')
   a.href = el.src
@@ -722,16 +721,52 @@ function open(n) {
   $('#share').hidden = !code
   $('#share').dataset.url = code ? publicAlbum + '#img-' + code : ''
   $('#share').classList.remove('copied')
-  big.onerror = () => {
-    $('#size').textContent = '加载失败，检查网络或解压目录后重试'
-  }
-  big.onload = () => {
-    fit()
-    big.style.visibility = 'visible'
-  }
+  loadPicture(el)
+}
+
+// 弹窗先用已缓存的缩略图，下载链接始终指向原文件。快速切图时，旧请求不得抢占新图。
+let loadTicket = 0
+function loadPicture(el) {
+  const ticket = ++loadTicket
+  const pending = $('#pending')
+  const notice = $('#imgnotice')
+  const entry = catalog.find((item) => item.file === el.src)
+  const shot = refs.find((item) => item.file === el.src)
+  const mini = entry ? preview(entry.thumb) : shot ? '参考/' + shot.id + '.webp' : null
+  const current = () => glass.open && ticket === loadTicket
+  notice.hidden = false
+  $('#retry').hidden = true
+  $('#progress').textContent = '正在加载原图…'
+  $('#size').textContent = '正在加载…'
   big.style.visibility = 'hidden'
   big.alt = el.title
+  pending.hidden = true
+  pending.classList.toggle('inset', entry?.type === 'M')
+  pending.onload = () => {
+    if (current() && !notice.hidden && pending.getAttribute('src') === mini) pending.hidden = false
+  }
+  if (mini && mini !== el.src) pending.src = mini
+  else pending.removeAttribute('src')
+  big.onerror = () => {
+    if (!current()) return
+    $('#size').textContent = '原图加载失败'
+    $('#progress').textContent = offline
+      ? '找不到原图，请检查是否已完整解压。'
+      : '原图暂时无法加载，请检查网络。'
+    $('#retry').hidden = false
+  }
+  big.onload = () => {
+    if (!current()) return
+    fit()
+    big.style.visibility = 'visible'
+    notice.hidden = true
+    pending.hidden = true
+  }
   big.src = el.src
+}
+$('#retry').onclick = () => {
+  $('#exit').focus({ preventScroll: true })
+  loadPicture(group[at])
 }
 function advance(step) {
   open(at + step)
@@ -799,6 +834,7 @@ stage.addEventListener(
 )
 stage.ondblclick = (e) => zoom(1.7, e.clientX, e.clientY)
 stage.onpointerdown = (e) => {
+  if (e.target.closest('#imgnotice')) return
   e.preventDefault()
   stage.setPointerCapture(e.pointerId)
   ptrs.set(e.pointerId, [e.clientX, e.clientY])

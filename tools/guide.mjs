@@ -6,7 +6,7 @@ const sections = { F: '全身四视图', X: '表情', P: '配件原图', M: '留
 const frame = { F: 80, X: 88, P: 92, M: 92, S: 160 }
 
 export function fileGuide(data) {
-  const zip = (k) => release + data.version + '/' + data.packs[k].file
+  const zip = (k) => release + data.imagePackVersion + '/' + data.packs[k].file
   const people = ['B', 'D', 'E']
   const guide = [
     '# A-SOUL六周年装扮 · 图稿索引',

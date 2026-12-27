@@ -3048,3 +3048,61 @@ footer.wrap {
     padding-inline: 4px;
   }
 }
+
+/* 在手机工具栏隐藏尺寸时仍然显示加载进度、失败原因和重试入口。 */
+#pending[hidden],
+#imgnotice[hidden],
+#retry[hidden] {
+  display: none !important;
+}
+#pending {
+  position: absolute;
+  inset: 12px;
+  width: calc(100% - 24px);
+  height: calc(100% - 24px);
+  object-fit: contain;
+  pointer-events: none;
+}
+#pending.inset {
+  transform: scale(0.78375);
+}
+#imgnotice {
+  cursor: default;
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 24px);
+  padding: 7px 11px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: white;
+  background: #271e30e6;
+  border-radius: 9px;
+  box-shadow: 0 3px 15px #33283d28;
+}
+#retry {
+  font-weight: 700;
+  flex-shrink: 0;
+  color: #832842;
+  background: #fff8ed;
+  border-radius: 6px;
+  padding: 7px 14px;
+}
+
+@media screen and (max-height: 500px) and (min-width: 620px) {
+  #imgnotice {
+    left: auto;
+    right: 12px;
+    bottom: 12px;
+    max-width: 23%;
+    justify-content: center;
+    text-align: center;
+    flex-wrap: wrap;
+    transform: none;
+  }
+}
