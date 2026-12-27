@@ -1,0 +1,14 @@
+{
+  "name": "asoul-6th-anniversary-outfits",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A-SOUL六周年装扮 · 非官方同人设定集",
+  "license": "MIT",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node tools/check.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
