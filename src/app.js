@@ -6,7 +6,13 @@ const app = $('#app'),
   big = $('#big'),
   stage = $('#stage')
 const attr = (c) =>
-  'style="--accent:' + people[c].accent + ';--pale:' + people[c].pale + ';--size:' + people[c].size + '"'
+  'style="--accent:' +
+  people[c].accent +
+  ';--pale:' +
+  people[c].pale +
+  ';--size:' +
+  people[c].size +
+  '"'
 const preview = (file) => data.thumbs[file] || file
 const pic = (url, alt, cls = '', mini = url, tag = '', group = '') =>
   '<button class="photo ' +
@@ -55,7 +61,9 @@ function plate(c, dir = 'F') {
     (all ? '同台轮廓' : '全身四视图') +
     '</h2><span class="notes">' +
     (all ? '按合照估算相对高矮，含帽饰。' : '左、右均以角色本人为准。点击任一张放大。') +
-    '</span><button data-guide aria-pressed="false">☷　辅助线</button></div><div class="grid views ' +
+    '</span>' +
+    (all ? '<a class="to-source" href="#all-source">舞台与图稿对照 ↘</a>' : '') +
+    '<button data-guide aria-pressed="false">☷　辅助线</button></div><div class="grid views ' +
     (all ? 'trio' : '') +
     '">' +
     ids
@@ -86,11 +94,9 @@ function plate(c, dir = 'F') {
           dirs[d] +
           '全身"></button><figcaption>' +
           (all
-            ? '<a href="#' + r + '">' + a.name + '<i>' + a.en + ' ↗</i></a>'
-            : dirs[d] + '<i>' + english[d] + '</i>') +
-          '<small>' +
-          (all ? a.title : a.cap[j]) +
-          '</small></figcaption></figure>'
+            ? downloadCaption(r)
+            : dirs[d] + '<i>' + english[d] + '</i><small>' + a.cap[j] + '</small>') +
+          '</figcaption></figure>'
         )
       })
       .join('') +
@@ -210,7 +216,7 @@ function renderPerson(c) {
       link(c + '-detail', '局部对照') +
       link(c + '-review', '自检') +
       link('ref-' + c, '截图')
-  let str = title(a.name, a.en, a.title, tabs) + plate(c)
+  let str = title(a.name, a.en, a.title, tabs + forRole(c)) + plate(c)
   str +=
     '<div class="palette"><label>画稿取色</label>' +
     a.colors
@@ -233,11 +239,12 @@ function renderPerson(c) {
     'faces',
     '01',
     '表情变化',
-    '前两张参考舞台神态，后四张为本项目补画。',
+    '带截图编号的表情参考舞台神态，其余为同人补画。',
     '<div class="faces">' +
-      moods
-        .map((m, i) => {
-          const k = c + 'X' + (i + 1),
+      faceOrder(c)
+        .map((i) => {
+          const m = moods[i],
+            k = c + 'X' + (i + 1),
             name = a.name + ' · ' + m
           return files[k]
             ? '<figure>' +
@@ -304,7 +311,14 @@ function renderPerson(c) {
             '<article class="kard" data-kind="' +
             d.group +
             '"><div class="pair">' +
-            pic(d.design.out, d.title + ' · 设计稿局部', '', d.design.out, '<span>设定</span>', 'pair') +
+            pic(
+              d.design.out,
+              d.title + ' · 设计稿局部',
+              '',
+              d.design.out,
+              '<span>设定</span>',
+              'pair',
+            ) +
             pic(
               d.source.out,
               d.title + ' · 截图局部',
@@ -392,7 +406,7 @@ function refsHTML(filter = 'all') {
     .join('')
 }
 function compareNav(d) {
-  const opts = { F: '正面', L: '左侧', R: '右侧', B: '背面', X1: '表情', P1: '配件' }
+  const opts = { F: '正面', L: '左侧', R: '右侧', B: '背面', X0: '表情', P1: '配件' }
   return Object.entries(opts)
     .map(
       ([id, label]) =>
@@ -410,8 +424,10 @@ function compare(d) {
   const isFace = d[0] === 'X',
     i = Number(d[1]) - 1,
     labels = isFace ? moods : ['帽饰', '胸肩饰', '腰饰', '小饰件']
+  const featured = isFace && i === -1
   let content =
     '<div class="comparectrl">' +
+    (isFace ? '<a href="#all-X0" ' + (featured ? 'aria-current="true"' : '') + '>精选</a>' : '') +
     labels
       .map(
         (v, j) =>
@@ -433,9 +449,14 @@ function compare(d) {
     ['B', 'D', 'E']
       .map((c) => {
         const a = people[c],
-          k = c + d,
-          nm = isFace ? labels[i] : a.items[i][0],
-          from = isFace ? (i < 2 ? jump(a.show[i]) : '表演补画') : jump(a.items[i][1])
+          k = featured ? featuredArt[c] : c + d,
+          idx = featured ? Number(k.at(-1)) - 1 : i,
+          nm = featured
+            ? { B: '开口笑', D: '单眼笑', E: '忍喷嚏' }[c]
+            : isFace
+              ? labels[idx]
+              : a.items[idx][0],
+          from = isFace ? (idx < 2 ? jump(a.show[idx]) : '表演补画') : jump(a.items[idx][1])
         return (
           '<figure ' +
           attr(c) +
@@ -480,14 +501,19 @@ function renderAll(d) {
     title(
       '三人合览',
       '',
-      asBody ? '新衣装 · 同角度对照' : d[0] === 'X' ? '新衣装 · 表情对照' : '新衣装 · 配件对照',
+      asBody
+        ? '四视图、表情与配件 · 42 张透明 PNG'
+        : d[0] === 'X'
+          ? '新衣装 · 表情对照'
+          : '新衣装 · 配件对照',
       compareNav(d),
     ) +
     (asBody ? plate('all', d) : compare(d)) +
     rollnav() +
+    stageMatch() +
     section(
       'allpeople',
-      '01',
+      '02',
       '个人设定',
       '每人四个角度、六种表情、四件独立配件与十组细节。',
       '<div class="cards">' +
@@ -500,7 +526,7 @@ function renderAll(d) {
               '><a class="photo" style="background:var(--pale);cursor:pointer" href="#' +
               c +
               '"><img style="object-fit:contain;object-position:center bottom" src="' +
-              preview(files[c + 'X2']) +
+              preview(files[coverArt[c]]) +
               '" alt="' +
               a.name +
               '"></a><div class="info"><h3><a href="#' +
@@ -523,7 +549,7 @@ function renderAll(d) {
     ) +
     section(
       'allrefs',
-      '02',
+      '03',
       '合照依据',
       '以同台截图比较三人相对身形，舞台透视及动作会影响比例。',
       '<div class="refs">' + refsHTML('T') + '</div>',
@@ -540,6 +566,9 @@ function renderRef(filter = 'all') {
       '41 张舞台参考 · WebP',
       '<input class="search" type="search" placeholder="搜编号、视角、配件或动作" aria-label="搜索截图">',
     ) +
+    '<div class="ref-links"><a href="#all-source">三顶帽子的来历 ↗</a>' +
+    cast.map((c) => link(c + '-detail', people[c].name + ' · 10 处细节')).join('') +
+    '</div>' +
     '<div class="row">' +
     chips(sel, 'src', filter) +
     '<small id="count">' +
@@ -549,14 +578,32 @@ function renderRef(filter = 'all') {
     '</div>'
   )
 }
-let role = 'D',
+let role = 'all',
   sub = ''
+$('#version').textContent = 'v' + data.version
+function navLabel(key) {
+  const a = people[key]
+  if (a) return '<img ' + attr(key) + ' src="参考/' + key + '-nav.webp" alt="">' + a.name
+  return {
+    all: '<span>三人</span>合览',
+    ref: '截图<span>索引</span>',
+    download: '下载<span>中心</span>',
+  }[key]
+}
 function render() {
   const bits = location.hash.slice(1).split('-')
-  role = ['D', 'E', 'B', 'all', 'ref'].includes(bits[0]) ? bits[0] : 'all'
-  sub = bits[1] || ''
+  const target = bits[0] === 'img' && catalog.find((e) => e.key === bits[1])
+  const stageRef = bits[0] === 'img' && refs.find((r) => r.id === bits[1])
+  role = target
+    ? 'download'
+    : stageRef
+      ? 'ref'
+      : [...cast, 'all', 'ref', 'download'].includes(bits[0])
+        ? bits[0]
+        : 'all'
+  sub = target ? target.c : stageRef ? stageRef.id[0] : bits[1] || ''
   if (glass.open) glass.close()
-  $('#nav').innerHTML = ['all', 'D', 'E', 'B', 'ref']
+  $('#nav').innerHTML = ['all', ...cast, 'ref', 'download']
     .map(
       (k) =>
         '<a href="#' +
@@ -564,16 +611,14 @@ function render() {
         '" ' +
         (k === role ? 'aria-current="page"' : '') +
         '>' +
-        (people[k]
-          ? '<img ' + attr(k) + ' src="参考/' + k + '-nav.webp" alt="">' + people[k].name
-          : k === 'ref'
-            ? '截图索引'
-            : '三人合览') +
+        navLabel(k) +
         '</a>',
     )
     .join('')
   const a = people[role]
   app.classList.toggle('overview', role === 'all')
+  app.classList.toggle('downloads', role === 'download')
+  const { who, kind } = shelfOptions(sub, target ? target.type : bits[2])
   app.style.setProperty('--accent', a?.accent || '#b33853')
   app.style.setProperty('--pale', a?.pale || '#f9e5e5')
   app.innerHTML = a
@@ -581,11 +626,33 @@ function render() {
       ? board(role)
       : renderPerson(role)
     : role === 'all'
-      ? renderAll(order.includes(sub) || /^(X[1-6]|P[1-4])$/.test(sub) ? sub : 'F')
-      : renderRef('DEBT'.includes(sub) && sub ? sub : 'all')
-  document.title = 'A-SOUL六周年装扮 · ' + (a ? a.name : role === 'all' ? '三人合览' : '截图索引')
-  if (a && sub && document.getElementById(sub)) document.getElementById(sub).scrollIntoView()
+      ? renderAll(order.includes(sub) || /^(X[0-6]|P[1-4])$/.test(sub) ? sub : 'F')
+      : role === 'download'
+        ? downloadPage(who, kind)
+        : renderRef([...cast, 'T'].includes(sub) ? sub : 'all')
+  document.title =
+    'A-SOUL六周年装扮 · ' +
+    (a ? a.name : { all: '三人合览', ref: '截图索引', download: '下载中心' }[role])
+  if (role === 'download') refreshShelf()
+  const anchor =
+    role === 'download' && sub
+      ? $('#singles')
+      : (role === 'all' && sub === 'source') ||
+          (a && ['faces', 'items', 'detail', 'review'].includes(sub))
+        ? document.getElementById(sub)
+        : null
+  if (anchor) anchor.scrollIntoView()
   else scrollTo(0, 0)
+  if (target || stageRef) {
+    const file = (target || stageRef).file
+    const list = target
+      ? tileList(who, kind).map((e) => ({ src: e.file, title: commonName(e) }))
+      : refs
+          .filter((r) => r.id.startsWith(sub))
+          .map((r) => ({ src: r.file, title: r.id + ' · ' + r.desc }))
+    group = list
+    open(group.findIndex((e) => e.src === file))
+  }
 }
 window.addEventListener('hashchange', render)
 history.scrollRestoration = 'manual'
@@ -638,13 +705,23 @@ function open(n) {
   at = (n + group.length) % group.length
   const el = group[at]
   ptrs.clear()
-  if (!glass.open) glass.showModal()
+  if (!glass.open) {
+    if (!location.hash.startsWith('#img-') && !history.state?.albumLight)
+      history.pushState({ albumLight: true, group, at }, '', location.href)
+    glass.showModal()
+  } else if (history.state?.albumLight) {
+    history.replaceState({ albumLight: true, group, at }, '', location.href)
+  }
   $('#size').textContent = '正在加载…'
   $('#ttl').textContent = at + 1 + ' / ' + group.length + '　' + el.title
   const a = $('#save')
   a.href = el.src
   a.download = el.src.split('/').pop()
   a.textContent = el.src.startsWith('截图/') ? '保存截图' : '保存原图'
+  const code = hashKey(el.src)
+  $('#share').hidden = !code
+  $('#share').dataset.url = code ? publicAlbum + '#img-' + code : ''
+  $('#share').classList.remove('copied')
   big.onerror = () => {
     $('#size').textContent = '加载失败，检查网络或解压目录后重试'
   }
@@ -659,7 +736,44 @@ function open(n) {
 function advance(step) {
   open(at + step)
 }
-$('#exit').onclick = () => glass.close()
+$('#share').onclick = async () => {
+  const button = $('#share')
+  const link = button.dataset.url
+  if (!link) return
+  try {
+    await navigator.clipboard.writeText(link)
+    button.classList.add('copied')
+    setTimeout(() => button.classList.remove('copied'), 1900)
+  } catch {
+    window.prompt('复制图片链接', link)
+  }
+}
+// 仅用户主动关闭时清理历史。切换分享链接也会关闭上一张图，此时不能改写新网址。
+window.addEventListener('popstate', () => {
+  if (history.state?.albumLight) {
+    group = history.state.group
+    open(history.state.at)
+  } else if (glass.open) glass.close()
+})
+function dismissViewer() {
+  glass.close()
+  if (history.state?.albumLight) history.back()
+  else if (location.hash.startsWith('#img-')) {
+    const dest =
+      role === 'download'
+        ? shelfURL(
+            $('[data-who][aria-pressed="true"]').dataset.who,
+            $('[data-kindfilter][aria-pressed="true"]').dataset.kindfilter,
+          )
+        : '#ref-' + sub
+    history.replaceState(null, '', dest)
+  }
+}
+glass.addEventListener('cancel', (e) => {
+  e.preventDefault()
+  dismissViewer()
+})
+$('#exit').onclick = dismissViewer
 $('#prev').onclick = () => advance(-1)
 $('#next').onclick = () => advance(1)
 $('#fit').onclick = () => fit()
@@ -715,7 +829,22 @@ glass.onkeydown = (e) => {
 window.onresize = () => {
   if (glass.open && big.complete && big.naturalWidth) fit()
 }
-$('.zip-link').addEventListener('click', () => notify('ZIP 约 118 MB，完整解压后打开 index.html', 6500))
+document.addEventListener('click', (event) => {
+  const link = event.target.closest('a')
+  if (!link || event.ctrlKey || event.metaKey || event.button) return
+  if (link.matches('.zip-link,.all-zip'))
+    notify('请先完整解压，再双击 index.html。请保留同目录下的图片文件夹。', 6000)
+  if (link.dataset.pack) notify('正在前往 GitHub 下载图片分包，包内不含离线网页。', 4200)
+  // 再点当前栏目时仍需回到栏目开头，不能让相同 hash 吞掉导航。
+  if (link.getAttribute('href') === location.hash && location.hash) {
+    event.preventDefault()
+    render()
+  }
+})
+$('.skip').onclick = (e) => {
+  e.preventDefault()
+  app.focus()
+}
 $('#print').onclick = async () => {
   let list = $$('main img')
   list.forEach((i) => {
@@ -730,6 +859,14 @@ app.addEventListener('click', async (e) => {
   let el = e.target.closest('button')
   if (!el) return
   let d = el.dataset
+  if (d.who || d.kindfilter) return changeShelf(el)
+  if ('reset' in d) {
+    $('#pick').value = ''
+    changeShelf($('[data-who="all"]'))
+    changeShelf($('[data-kindfilter="all"]'))
+    $('#pick').focus()
+    return
+  }
   if (d.img) {
     let list = $$('[data-img]').filter((t) => t.dataset.group === d.group && t.offsetWidth > 0)
     group = list.map((t) => ({ src: t.dataset.img, title: t.dataset.title }))
@@ -743,6 +880,7 @@ app.addEventListener('click', async (e) => {
     $$('[data-kind]').forEach((t) => (t.hidden = d.part !== '全部' && t.dataset.kind !== d.part))
   } else if (d.src) {
     $$('[data-src]').forEach((t) => t.setAttribute('aria-pressed', t === el))
+    history.replaceState(null, '', '#ref' + (d.src === 'all' ? '' : '-' + d.src))
     $('#archive').innerHTML = refsHTML(d.src)
     search()
   } else if (d.copy) {
@@ -765,5 +903,6 @@ function search() {
 }
 app.addEventListener('input', (e) => {
   if (e.target.classList.contains('search')) search()
+  if (e.target.id === 'pick') refreshShelf()
 })
 render()
